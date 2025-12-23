@@ -1,0 +1,91 @@
+<html>
+<head>
+    <title>Ujian Genap</title>
+</head>
+<body>
+<script>
+let totalDiskon = 0;
+let totalPendapatan = 0;
+let totalTransaksi = 0;
+
+let lanjut = true;
+
+for (; lanjut;) {
+
+    totalTransaksi++;
+    console.log("=== Transaksi ke-" + totalTransaksi + " ===");
+
+		let jenisBaju = prompt("Jenis baju: ").toLowerCase();
+		let jumlahBeli = parseInt(prompt("Jumlah baju dibeli: "));
+		let sesi = prompt("Sesi pembelian (Pagi / Siang / Malam): ");
+		let sesiLower = sesi.toLowerCase();
+
+    let hargaSatuan = 0;
+
+		if (jenisBaju === "kaos") {
+			hargaSatuan = 30000;
+			} else if (jenisBaju === "kemeja") {
+				hargaSatuan = 50000;
+				} else if (jenisBaju === "jaket") {
+					hargaSatuan = 75000;
+					} else if (jenisBaju === "hoodie") {
+					hargaSatuan = 100000;
+    }
+
+    let totalHarga = hargaSatuan * jumlahBeli;
+    let diskon = 0;
+
+		if (sesiLower === "pagi") {
+			if (jumlahBeli <= 10) {
+				diskon = 0;
+			} else if (jumlahBeli <= 20) {
+				diskon = (10 * hargaSatuan * 0.05) +
+						((jumlahBeli - 10) * hargaSatuan * 0.10);
+				} else {
+					diskon = (10 * hargaSatuan * 0.05) +
+							(10 * hargaSatuan * 0.12) +
+							((jumlahBeli - 20) * hargaSatuan * 0.22);
+
+        }
+		} else if (sesiLower === "malam") {
+			if (jumlahBeli <= 10) {
+				diskon = totalHarga * 0.10;
+			} else if (jumlahBeli <= 20) {
+				diskon = (10 * hargaSatuan * 0.10) +
+						((jumlahBeli - 10) * hargaSatuan * 0.15);
+				} else {
+					diskon = (10 * hargaSatuan * 0.10) +
+							(10 * hargaSatuan * 0.15) +
+							((jumlahBeli - 20) * hargaSatuan * 0.50);
+       		 }	
+    } else {
+        diskon = 0;
+    }
+
+    let totalBayar = totalHarga - diskon;
+
+    console.log("Jenis Baju   : " + jenisBaju);
+    console.log("Harga Satuan : Rp " + hargaSatuan);
+    console.log("Jumlah Beli  : " + jumlahBeli);
+    console.log("Sesi         : " + sesi);
+    console.log("Total Harga  : Rp " + totalHarga);
+    console.log("Diskon       : Rp " + diskon);
+    console.log("Total Bayar  : Rp " + totalBayar);
+    console.log("");
+
+    totalDiskon += diskon;
+    totalPendapatan += totalBayar;
+
+    let jawab = prompt("Tambah transaksi lagi? (ya/tidak): ").toLowerCase();
+    if (jawab !== "ya") {
+        lanjut = false;
+    }
+}
+		console.log("=== REKAP AKHIR PENJUALAN ===");
+		console.log("Total Transaksi : " + totalTransaksi);
+		console.log("Total Diskon    : Rp " + totalDiskon);
+		console.log("Total Pendapatan: Rp " + totalPendapatan);
+		console.log("Rata-rata Pendapatan: Rp " + (totalPendapatan / totalTransaksi));
+	</script>
+</body>
+</html>
